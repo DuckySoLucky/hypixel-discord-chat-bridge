@@ -24,7 +24,7 @@ export async function getApplicationOwners(client: Client<true>): Promise<string
 
 export async function isApplicationOwner(user: User): Promise<boolean> {
   const adminUsers = await getApplicationOwners(user.client);
-  return [adminUsers, ...user.client.config.discord.commands.adminUsers].includes(user.id);
+  return [...adminUsers, ...user.client.config.discord.commands.adminUsers].includes(user.id);
 }
 
 export function isDiscordServerOwner(user: User): boolean {
