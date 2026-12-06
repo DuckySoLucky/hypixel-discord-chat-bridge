@@ -67,7 +67,7 @@ importers:
         version: 2.8.0
       prismarine-registry:
         specifier: 1.12.0
-        version: 1.12.0(supports-color@5.5.0)
+        version: 1.12.0
       rss-parser:
         specifier: 3.13.0
         version: 3.13.0
@@ -1132,8 +1132,8 @@ packages:
     resolution: {integrity: sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==}
     engines: {node: '>= 0.6'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   css-select@5.2.2:
@@ -3653,7 +3653,7 @@ snapshots:
 
   cookie@0.7.2: {}
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -4033,7 +4033,7 @@ snapshots:
       '@types/estree': 1.0.9
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@5.5.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -4870,18 +4870,18 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  prismarine-biome@1.4.0(prismarine-registry@1.12.0(supports-color@5.5.0)):
+  prismarine-biome@1.4.0(prismarine-registry@1.12.0):
     dependencies:
-      prismarine-registry: 1.12.0(supports-color@5.5.0)
+      prismarine-registry: 1.12.0
 
   prismarine-block@1.23.0(supports-color@5.5.0):
     dependencies:
       minecraft-data: 3.114.0
-      prismarine-biome: 1.4.0(prismarine-registry@1.12.0(supports-color@5.5.0))
+      prismarine-biome: 1.4.0(prismarine-registry@1.12.0)
       prismarine-chat: 1.13.0(supports-color@5.5.0)
       prismarine-item: 1.18.0
       prismarine-nbt: 2.8.0
-      prismarine-registry: 1.12.0(supports-color@5.5.0)
+      prismarine-registry: 1.12.0
     transitivePeerDependencies:
       - supports-color
 
@@ -4890,14 +4890,14 @@ snapshots:
       debug: 4.4.3(supports-color@5.5.0)
       mojangson: 2.1.0
       prismarine-nbt: 2.8.0
-      prismarine-registry: 1.12.0(supports-color@5.5.0)
+      prismarine-registry: 1.12.0
     transitivePeerDependencies:
       - supports-color
 
   prismarine-item@1.18.0:
     dependencies:
       prismarine-nbt: 2.8.0
-      prismarine-registry: 1.12.0(supports-color@5.5.0)
+      prismarine-registry: 1.12.0
 
   prismarine-nbt@2.8.0:
     dependencies:
@@ -4911,13 +4911,11 @@ snapshots:
       - encoding
       - supports-color
 
-  prismarine-registry@1.12.0(supports-color@5.5.0):
+  prismarine-registry@1.12.0:
     dependencies:
       minecraft-data: 3.114.0
       prismarine-block: 1.23.0(supports-color@5.5.0)
       prismarine-nbt: 2.8.0
-    transitivePeerDependencies:
-      - supports-color
 
   process@0.11.10: {}
 
