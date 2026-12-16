@@ -410,7 +410,7 @@ This document is generated from the Zod config schema in [`src/types/config.ts`]
 
 ---
 
-This document is [auto generated](/scripts/docs/Configuration.ts) and was last updated on `Fri, 23 Oct 2026 04:05:15 GMT` (`1792728315959`)
+This document is [auto generated](/scripts/docs/Configuration.ts) and was last updated on `Wed, 16 Dec 2026 01:38:19 GMT` (`1797385099537`)
 
 To update this document please run `pnpm docgen` or contact a maintainer and ask them to update it.
 

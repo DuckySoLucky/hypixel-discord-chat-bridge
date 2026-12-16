@@ -24,7 +24,7 @@ Minecraft commands can be executed from any chat channel that the bot can see. T
 | -------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------- | ---------- | ------------ |
 | `8ball`              | Ask an 8ball a question.                                                      | 8b                                                     | `!8ball (question)`                      | Anyone     | DuckySoLucky |
 | `accessories`        | Accessories of specified user.                                                | acc, talismans, talisman, mp, magicpower               | `!accessories [u]`                       | Anyone     | DuckySoLucky |
-| `bark`               | bark                                                                          | woof, bork, bwoof, awruf, arf, awrf, awooo             | `!bark`                                  | Anyone     | it-pup       |
+| `bark`               | bark                                                                          | woof, wruff, grrr, arf, awoo, awrf, awruf              | `!bark`                                  | Anyone     | it-pup       |
 | `bedwars`            | BedWars stats of specified user.                                              | bw, bws                                                | `!bedwars [u]`                           | Anyone     | DuckySoLucky |
 | `bestiary`           | Bestiary of specified user.                                                   | be                                                     | `!bestiary [u]`                          | Anyone     | DuckySoLucky |
 | `blitzsurvivalgames` | Blitz Survival Games stats of specified user.                                 | blitz, blitzsg, bsg                                    | `!blitzsurvivalgames [u]`                | Anyone     | Amber        |
@@ -52,7 +52,7 @@ Minecraft commands can be executed from any chat channel that the bot can see. T
 | `level`              | Skyblock Level of specified user.                                             | lvl                                                    | `!level [u]`                             | Anyone     | DuckySoLucky |
 | `mayor`              | Shows the current skyblock mayor                                              | None                                                   | `!mayor`                                 | Anyone     | Amber        |
 | `megawalls`          | View the Megawalls stats of a player                                          | mw                                                     | `!megawalls [u]`                         | Anyone     | DuckySoLucky |
-| `meow`               | meow                                                                          | mrrp, mrrow, miau, mauww, meep, :3, nja, nya, awawa    | `!meow`                                  | Anyone     | Amber        |
+| `meow`               | meow                                                                          | mrrp, mrrrp, mrow, mrraow, mew, nya, purr              | `!meow`                                  | Anyone     | Amber        |
 | `murdermystery`      | Get Murder Mystery Player Stats                                               | mm                                                     | `!murdermystery [u]`                     | Anyone     | Amber        |
 | `networth`           | Networth of specified user.                                                   | nw                                                     | `!networth (u)`                          | Anyone     | DuckySoLucky |
 | `overflowskills`     | Overflow Skills and Skill Average of specified user.                          | oskills, oskill, osk                                   | `!overflowskills [u]`                    | Anyone     | MattyHD0     |
@@ -110,7 +110,7 @@ Minecraft commands can be executed from any chat channel that the bot can see. T
 
 ---
 
-This document is [auto generated](/scripts/docs/Commands.ts) and was last updated on `Fri, 23 Oct 2026 04:05:15 GMT` (`1792728315959`)
+This document is [auto generated](/scripts/docs/Commands.ts) and was last updated on `Wed, 16 Dec 2026 01:38:19 GMT` (`1797385099537`)
 
 To update this document please run `pnpm docgen` or contact a maintainer and ask them to update it.
 
