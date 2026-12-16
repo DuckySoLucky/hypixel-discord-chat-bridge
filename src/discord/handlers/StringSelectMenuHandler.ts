@@ -10,8 +10,12 @@ class StringSelectMenuHandler {
   readonly #stringSelectMenus = new ExtensionRegistry<DiscordStringSelectMenu<DiscordManager>>();
   constructor(private readonly discord: DiscordManager) {}
 
+  getStringSelectMenu<StringSelectMenu extends DiscordStringSelectMenu = DiscordStringSelectMenu>(id: string): StringSelectMenu | undefined {
+    return this.#stringSelectMenus.get<StringSelectMenu>(id);
+  }
+
   async onSubmit(interaction: StringSelectMenuInteractionWithGuild) {
-    const stringSelectMenu = this.#stringSelectMenus.get(interaction.customId);
+    const stringSelectMenu = this.getStringSelectMenu(interaction.customId);
     if (!stringSelectMenu) return;
 
     try {

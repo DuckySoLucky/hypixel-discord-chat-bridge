@@ -12,8 +12,8 @@ class CommandHandler {
   readonly #soopyCommands = new Collection<string, SoopyCommandData>();
   constructor(private readonly minecraft: MinecraftManager) {}
 
-  findNormalCommand(name: string): MinecraftCommand<MinecraftManager> | undefined {
-    return this.#commands.get(name);
+  findNormalCommand<Command extends MinecraftCommand = MinecraftCommand>(id: string): Command | undefined {
+    return this.#commands.get<Command>(id);
   }
 
   findSoopyCommand(name: string): SoopyCommandData | undefined {

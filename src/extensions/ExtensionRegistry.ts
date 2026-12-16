@@ -39,9 +39,9 @@ class ExtensionRegistry<Extension> {
     return true;
   }
 
-  get(id: string): Extension | undefined {
+  get<T extends Extension = Extension>(id: string): T | undefined {
     const normalized = this.normalize(id);
-    return this.#extensions.get(this.#aliases.get(normalized) ?? normalized);
+    return this.#extensions.get(this.#aliases.get(normalized) ?? normalized) as T | undefined;
   }
 
   has(id: string): boolean {

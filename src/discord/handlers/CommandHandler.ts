@@ -10,8 +10,12 @@ class CommandHandler {
   readonly #commands = new ExtensionRegistry<DiscordCommand<DiscordManager>>();
   constructor(private readonly discord: DiscordManager) {}
 
+  getCommand<Command extends DiscordCommand = DiscordCommand>(id: string): Command | undefined {
+    return this.#commands.get<Command>(id);
+  }
+
   async onCommand(interaction: ChatInputCommandInteractionWithGuild) {
-    const command = this.#commands.get(interaction.commandName);
+    const command = this.getCommand(interaction.commandName);
     if (!command) return;
 
     try {
@@ -29,7 +33,7 @@ class CommandHandler {
   }
 
   async onAutoComplete(interaction: AutocompleteInteractionWithGuild) {
-    const command = this.#commands.get(interaction.commandName);
+    const command = this.getCommand(interaction.commandName);
     if (!command) return;
     try {
       await command.autocomplete(interaction);
@@ -78,10 +82,6 @@ class CommandHandler {
 
   get commands(): readonly DiscordCommand<DiscordManager>[] {
     return this.#commands.values();
-  }
-
-  getCommand(name: string): DiscordCommand<DiscordManager> | undefined {
-    return this.#commands.get(name);
   }
 
   registerCommand(command: DiscordCommand<DiscordManager>, source: string = "programmatic"): void {

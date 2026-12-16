@@ -11,8 +11,12 @@ class ButtonHandler {
   readonly #buttons = new ExtensionRegistry<DiscordButton<DiscordManager>>();
   constructor(private readonly discord: DiscordManager) {}
 
+  getButton<Button extends DiscordButton = DiscordButton>(id: string): Button | undefined {
+    return this.#buttons.get<Button>(id);
+  }
+
   async onButton(interaction: ButtonInteractionWithGuild) {
-    const button = this.#buttons.get(interaction.customId);
+    const button = this.getButton(interaction.customId);
     if (!button) return;
 
     try {

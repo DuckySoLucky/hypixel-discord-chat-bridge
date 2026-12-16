@@ -15,7 +15,7 @@ This is the place where information about hypixel-discord-chat-bridge is stored
 
 ---
 
-This document is [auto generated](/scripts/docs/README.ts) and was last updated on `Fri, 27 Nov 2026 06:44:11 GMT` (`1795761851695`)
+This document is [auto generated](/scripts/docs/README.ts) and was last updated on `Wed, 16 Dec 2026 07:11:06 GMT` (`1797405066955`)
 
 To update this document please run `pnpm docgen` or contact a maintainer and ask them to update it.
 

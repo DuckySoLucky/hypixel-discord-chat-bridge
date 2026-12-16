@@ -10,8 +10,12 @@ class ModalHandler {
   readonly #modals = new ExtensionRegistry<DiscordModal<DiscordManager>>();
   constructor(private readonly discord: DiscordManager) {}
 
+  getModal<Modal extends DiscordModal = DiscordModal>(id: string): Modal | undefined {
+    return this.#modals.get<Modal>(id);
+  }
+
   async onSubmit(interaction: ModalSubmitInteractionWithGuild) {
-    const modal = this.#modals.get(interaction.customId);
+    const modal = this.getModal(interaction.customId);
     if (!modal) return;
 
     try {

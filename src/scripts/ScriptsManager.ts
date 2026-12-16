@@ -31,8 +31,8 @@ class ScriptManager implements Lifecycle {
     return this.#scripts.values();
   }
 
-  getScript(id: string): BasicScript | undefined {
-    return this.#scripts.get(id);
+  getScript<Script extends BasicScript = BasicScript>(id: string): Script | undefined {
+    return this.#scripts.get<Script>(id);
   }
 
   registerScript(script: BasicScript, source: string = "programmatic"): void {
