@@ -29,6 +29,6 @@ that went into it. Thank you!
 - [mineflayer](https://prismarinejs.github.io/mineflayer)
 - [Hypixel API](http://api.hypixel.net)
 - [Hypixel API Reborn](https://github.com/Hypixel-API-Reborn/hypixel-api-reborn)
-- [Mowojang API](https://mowojang.matdoes.dev)
+- [Mowojang API](https://mowojang.racon.rip)
 - [DawJaw](https://dawjaw.net)
 - [Soopy](https://soopy.dev)
