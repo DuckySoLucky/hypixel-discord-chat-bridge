@@ -52,7 +52,7 @@ export const MiscCredits: CreditData[] = [
   { name: "minecraft-protocol", description: "Handles the minecraft part of this project", link: "prismarinejs.github.io/node-minecraft-protocol" },
   { name: "Hypixel API", description: "It's the Hypixel API? What else would I say", link: "api.hypixel.net" },
   { name: "Hypixel-API-Reborn", description: "Handles all processing of the Hypixel API", link: "github.com/Hypixel-API-Reborn/hypixel-api-reborn" },
-  { name: "Mowojang API", description: "Handles UUID <--> Username conversions", link: "mowojang.matdoes.dev" },
+  { name: "Mowojang API", description: "Handles UUID <--> Username conversions", link: "mowojang.racon.rip" },
   { name: "DawJaw", description: "Jacob contests tracking", link: "dawjaw.net" },
   { name: "Soopy", description: "SoopyV2 commands", link: "soopy.dev" },
   { name: "NickAc's Minecraft Skin Renderer", description: "Handles head rendering with the minecraft bridge format", link: "nmsr.nickac.dev" },
