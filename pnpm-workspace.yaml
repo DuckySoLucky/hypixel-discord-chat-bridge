@@ -2,3 +2,5 @@ allowBuilds:
   canvas: true
   esbuild: true
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - hypixel-api-reborn@12.0.0-34
