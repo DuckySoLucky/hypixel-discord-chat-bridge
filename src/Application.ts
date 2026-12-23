@@ -8,6 +8,7 @@ import MowojangAPI from "./private/MowojangAPI.js";
 import PluginManager from "./plugins/PluginManager.js";
 import ScriptManager from "./scripts/ScriptsManager.js";
 import axios, { AxiosHeaders, type AxiosRequestConfig, type AxiosResponse } from "axios";
+import createMessageFilter from "./private/MessageFilter.js";
 import messages from "./messages.json" with { type: "json" };
 import packageJson from "../package.json" with { type: "json" };
 import { Filter } from "bad-words";
@@ -52,8 +53,7 @@ class Application implements Lifecycle {
     this.scripts = new ScriptManager(this, deployScripts);
     this.plugins = new PluginManager(this);
 
-    this.filter = new Filter();
-    this.filter.addWords(...(this.config.bridge.filter.customWords ?? []));
+    this.filter = createMessageFilter(this.config.bridge.filter.customWords ?? []);
   }
 
   async start(): Promise<void> {
