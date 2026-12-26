@@ -1,5 +1,6 @@
 import BasicScript from "../../BasicScript.js";
 import Parser from "rss-parser";
+import parseStatusUpdates from "./hypixelStatusParser.js";
 import { delay } from "../../../utils/miscUtils.js";
 import { intervalSchedule } from "../../../types/scripts.js";
 import type ScriptManager from "../../ScriptsManager.js";
@@ -26,8 +27,8 @@ class HypixelStatusUpdatesScript extends BasicScript {
     const latestIncidents = status.filter(({ pubDate }) => pubDate !== undefined && new Date(pubDate).getTime() + 43200000 > Date.now());
 
     for (const incident of latestIncidents) {
-      const { title, link, contentSnippet } = incident;
-      if (title === undefined || link === undefined || contentSnippet === undefined) continue;
+      const { title, link, content, contentSnippet } = incident;
+      if (title === undefined || link === undefined || (content === undefined && contentSnippet === undefined)) continue;
       const state = (this.hypixelIncidents[title] ??= { notified: false, updates: new Set<string>() });
 
       if (!state.notified) {
@@ -36,9 +37,7 @@ class HypixelStatusUpdatesScript extends BasicScript {
         await delay(1500);
       }
 
-      const updates = JSON.stringify(contentSnippet)
-        .split("\\n")
-        .filter((_, index) => index % 2 !== 0);
+      const updates = parseStatusUpdates(content, contentSnippet);
 
       for (const update of updates) {
         if (state.updates.has(update)) continue;
