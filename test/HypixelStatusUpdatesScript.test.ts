@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import parseStatusUpdates from "../src/scripts/scripts/hypixelAlerts/hypixelStatusParser.js";
+import parseStatusUpdates from "../src/scripts/hypixelStatusParser.js";
 import test from "node:test";
 
 test("parseStatusUpdates extracts update messages from Statuspage RSS HTML without timestamps or trailing quotes", () => {
