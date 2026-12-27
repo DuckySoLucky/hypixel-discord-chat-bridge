@@ -1,6 +1,6 @@
 import BasicScript from "../../BasicScript.js";
 import Parser from "rss-parser";
-import parseStatusUpdates from "./hypixelStatusParser.js";
+import parseStatusUpdates from "../../hypixelStatusParser.js";
 import { delay } from "../../../utils/miscUtils.js";
 import { intervalSchedule } from "../../../types/scripts.js";
 import type ScriptManager from "../../ScriptsManager.js";

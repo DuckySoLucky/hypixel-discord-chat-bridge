@@ -8,6 +8,7 @@ import { SuccessEmbed } from "../../../private/EmbedHelper.js";
 import { getDisplayName } from "../../../../utils/discordUtils.js";
 import { truncateString } from "../../../../utils/stringUtils.js";
 import type { AutocompleteInteractionWithGuild, AutocompleteOption, ChatInputCommandInteractionWithGuild } from "../../../../types/discord.js";
+import type { Message } from "discord.js";
 
 class ManageInactivityCommand extends DiscordCommand {
   override readonly data = new DiscordCommandDataBuilder()
@@ -52,6 +53,23 @@ class ManageInactivityCommand extends DiscordCommand {
       .sort((a, b) => a.username.localeCompare(b.username))
       .map(({ username, reason, id }) => ({ value: id, name: `${username} - ${truncateString(reason, 20)}` }));
     await this.respondToAutocomplete(interaction, options);
+  }
+
+  async getInactivityFromInactivityEmbed(message: Message, retry: boolean = true): Promise<InactiveUser | undefined> {
+    if (message.author.id !== message.client.user.id) return undefined;
+    const embed = message.embeds[0];
+    if (embed === undefined) return undefined;
+    const field = embed.fields.find((field) => field.name === "Inactivity ID");
+    if (field === undefined) {
+      if (!retry) return undefined;
+      const discordIdField = embed.fields.find((field) => field.name === "Discord ID");
+      if (!discordIdField) return undefined;
+      const inactivity = await this.discord.application.data.inactivity.getUserByDiscordId(discordIdField.value.replaceAll("`", ""));
+      if (!inactivity) return undefined;
+      await message.edit(await this.discord.application.data.inactivity.getInactivityDataResponse(inactivity));
+      return await this.getInactivityFromInactivityEmbed(message, false);
+    }
+    return await this.discord.application.data.inactivity.getUserById(field.value.replaceAll("`", ""));
   }
 
   override async execute(interaction: ChatInputCommandInteractionWithGuild) {
