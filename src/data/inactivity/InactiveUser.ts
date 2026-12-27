@@ -26,9 +26,12 @@ class InactiveUser extends GenericData<InactiveUserData> {
     this.duration = data.duration;
   }
 
+  async updateReason(reason: string): Promise<InactiveUser> {
+    const user = new InactiveUser({ ...this.toJSON(), reason }, this.manager);
+    return await user.save();
+  }
+
   async save(): Promise<InactiveUser> {
-    const user = await this.manager.getData(this);
-    if (user) return user;
     await this.handleSave();
     return await this.manager.addUser(this);
   }
@@ -39,10 +42,24 @@ class InactiveUser extends GenericData<InactiveUserData> {
     }
     const channel = await this.manager.data.application.discord.getChannel("Logger-Inactivity");
     if (!channel) throw new HypixelDiscordChatBridgeError('Channel "Logger-Inactivity" is disabled!');
+    if (this.messageId) {
+      await this.refreshMessage();
+      return this;
+    }
     const inactivityData = await this.manager.getInactivityDataResponse(this);
     const message = await channel.send(inactivityData);
     this.messageId = message.id;
     return this;
+  }
+
+  async refreshMessage(): Promise<void> {
+    if (!this.messageId) return;
+    const channel = await this.manager.data.application.discord.getChannel("Logger-Inactivity");
+    if (!channel) throw new HypixelDiscordChatBridgeError('Channel "Logger-Inactivity" is disabled!');
+    const message = await channel.messages.fetch(this.messageId).catch(() => null);
+    if (!message) return;
+    const inactivityData = await this.manager.getInactivityDataResponse(this);
+    await message.edit(inactivityData);
   }
 
   async delete(): Promise<InactiveUser[]> {

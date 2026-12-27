@@ -25,7 +25,11 @@ class InactivityManager extends GenericManager<InactiveUserData, InactivityData,
   }
 
   async addUser(user: InactiveUser): Promise<InactiveUser> {
-    const users = await this.mutateData((data) => (data.some((item) => item.inactivityId === user.inactivityId) ? data : [...data, user.toJSON()]));
+    const users = await this.mutateData((data) => {
+      return data.some((item) => item.inactivityId === user.inactivityId)
+        ? data.map((item) => (item.inactivityId === user.inactivityId ? user.toJSON() : item))
+        : [...data, user.toJSON()];
+    });
     return users.find((item) => item.inactivityId === user.inactivityId) ?? user;
   }
 

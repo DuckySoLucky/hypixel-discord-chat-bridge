@@ -19,6 +19,7 @@ export * from "./utils/stringUtils.js"; // GENERATED_LINE
 export type { default as BlacklistKickButton } from "./discord/buttons/blacklistCommand/blacklistKickButton.js"; // GENERATED_LINE
 export type { default as DemoteUserButton } from "./discord/buttons/linkedCommand/demoteUserButton.js"; // GENERATED_LINE
 export type { default as EditBlacklistReasonButton } from "./discord/buttons/blacklistCommand/editBlacklistReasonButton.js"; // GENERATED_LINE
+export type { default as EditInactivityReasonButton } from "./discord/buttons/inactivityCommand/editInactivityReasonButton.js"; // GENERATED_LINE
 export type { default as GetLinkedButton } from "./discord/buttons/getLinkedButton.js"; // GENERATED_LINE
 export type { default as GexpCheckCommandButtons } from "./discord/buttons/gexpCheckCommand/gexpCheckCommandButtons.js"; // GENERATED_LINE
 export type { default as GexpCheckFiltersButton } from "./discord/buttons/gexpCheckCommand/gexpCheckFiltersButton.js"; // GENERATED_LINE
@@ -75,6 +76,7 @@ export type { default as VerifyCommand } from "./discord/commands/verification/v
 
 export type { default as BlacklistKickModal } from "./discord/modals/blacklistCommand/blacklistKickModal.js"; // GENERATED_LINE
 export type { default as EditBlacklistReasonModal } from "./discord/modals/blacklistCommand/editBlacklistReasonModal.js"; // GENERATED_LINE
+export type { default as EditInactivityReasonModal } from "./discord/modals/inactivityCommand/editInactivityReasonModal.js"; // GENERATED_LINE
 export type { default as GexpCheckFiltersModal } from "./discord/modals/gexpCheckCommand/gexpCheckFiltersModal.js"; // GENERATED_LINE
 export type { default as GexpCheckGenerateKick } from "./discord/modals/gexpCheckCommand/gexpCheckGenerateKick.js"; // GENERATED_LINE
 export type { default as KickUserModal } from "./discord/modals/linkedCommand/kickUserModal.js"; // GENERATED_LINE
