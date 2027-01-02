@@ -17,18 +17,32 @@ test.after(() => {
   console.error = originalErrorLogger;
 });
 
-function createStateHandler(getBotGuild: () => Promise<unknown>): { readonly client: Client; readonly handler: StateHandler; isReady(): boolean } {
+function createStateHandler(getBotGuild: () => Promise<unknown>): {
+  readonly client: Client;
+  readonly errors: unknown[];
+  readonly handler: StateHandler;
+  isReady(): boolean;
+} {
   const client = { username: "TestBot" } as Client;
+  const errors: unknown[] = [];
   let ready = false;
   const minecraft = {
-    application: { botGuild: undefined, getBotGuild, discord: { getChannel: () => Promise.resolve({ isSendable: () => true, send: () => Promise.resolve() }) } },
+    application: {
+      botGuild: undefined,
+      getBotGuild,
+      logError: (error: unknown) => {
+        errors.push(error);
+        return Promise.resolve();
+      },
+      discord: { getChannel: () => Promise.resolve({ isSendable: () => true, send: () => Promise.resolve() }) }
+    },
     isCurrentClient: (candidate: Client) => candidate === client,
     markReady: (candidate: Client) => {
       if (candidate === client) ready = true;
     }
   } as unknown as MinecraftManager;
 
-  return { client, handler: new StateHandler(minecraft), isReady: () => ready };
+  return { client, errors, handler: new StateHandler(minecraft), isReady: () => ready };
 }
 
 test("Minecraft startup waits for delayed guild initialization before becoming ready", async () => {
@@ -53,4 +67,7 @@ test("optional guild initialization failure does not leave Minecraft startup pen
   await state.handler.onLogin(state.client);
 
   assert.equal(state.isReady(), true);
+  assert.equal(state.errors.length, 1);
+  assert.ok(state.errors[0] instanceof Error);
+  assert.equal(state.errors[0].message, "Hypixel API unavailable");
 });
